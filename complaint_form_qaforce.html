@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QAForce — Complaint Form</title>
+  <style>
+    :root {
+      --navy: #0b2239;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --bg: #f4f7fa;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --req: #dc2626;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #92400e;
+      --radius: 10px;
+      --shadow: 0 8px 24px rgba(11, 34, 57, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 36px auto 48px;
+      padding: 0 24px;
+    }
+
+    .page-intro {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .page-intro h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      color: var(--navy);
+    }
+
+    .page-intro p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+      max-width: 660px;
+    }
+
+    .legend-badge {
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 8px 12px;
+      white-space: nowrap;
+    }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-heading {
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal-dark);
+      margin: 24px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-heading:first-child {
+      margin-top: 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .opt-tag {
+      font-weight: 400;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+
+    .req {
+      color: var(--req);
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    textarea {
+      min-height: 125px;
+      resize: vertical;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 12px 0 16px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--navy);
+      flex-shrink: 0;
+    }
+
+    .phi-notice {
+      margin: 14px 0 18px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    button {
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-submit {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-reset {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="page-intro">
+      <div>
+        <h1>QAForce — Customer &amp; Clinical Complaint Form</h1>
+        <p>Submit feedback or report concerns regarding QAForce products, clinical performance, service delivery, documentation, or billing.</p>
+      </div>
+      <div class="legend-badge"><span class="req">*</span> Indicates required field</div>
+    </section>
+
+    <form id="complaintForm" class="form-card">
+      <div class="section-heading">1. Reporter Contact Details</div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="reporterName">Full Name <span class="req">*</span></label>
+          <input id="reporterName" name="reporterName" type="text" required placeholder="e.g., Dr. Rachel Morgan" />
+        </div>
+
+        <div class="field">
+          <label for="reporterEmail">Email Address <span class="req">*</span></label>
+          <input id="reporterEmail" name="reporterEmail" type="email" required placeholder="e.g., r.morgan@qaforce.example" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="organization">Facility / Organization <span class="opt-tag">(Optional)</span></label>
+          <input id="organization" name="organization" type="text" placeholder="e.g., St. Jude Regional Clinic" />
+        </div>
+
+        <div class="field">
+          <label for="phoneNumber">Phone Number <span class="opt-tag">(Optional)</span></label>
+          <input id="phoneNumber" name="phoneNumber" type="tel" placeholder="e.g., +1 (555) 234-5678" />
+        </div>
+      </div>
+
+      <div class="section-heading">2. Complaint &amp; Incident Overview</div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="complaintCategory">Complaint Category <span class="req">*</span></label>
+          <select id="complaintCategory" name="complaintCategory" required>
+            <option value="">-- Select a category --</option>
+            <option value="Device & Clinical Performance">Device &amp; Clinical Performance</option>
+            <option value="Service & Support Delivery">Service &amp; Support Delivery</option>
+            <option value="Labeling & Procedure Compliance">Labeling &amp; Procedure Compliance</option>
+            <option value="Commercial / Billing">Commercial / Billing</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="incidentDate">Date of Incident <span class="req">*</span></label>
+          <input id="incidentDate" name="incidentDate" type="date" required />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="deviceModel">Device Model / Catalog Number <span class="opt-tag">(Optional)</span></label>
+          <input id="deviceModel" name="deviceModel" type="text" placeholder="e.g., QAF-400" />
+        </div>
+
+        <div class="field">
+          <label for="serialLot">Lot / Serial / Reference ID <span class="opt-tag">(Optional)</span></label>
+          <input id="serialLot" name="serialLot" type="text" placeholder="e.g., LOT-77412 / PO-9082" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="issueSummary">Issue Description <span class="req">*</span></label>
+        <textarea id="issueSummary" name="issueSummary" required placeholder="Describe what happened, when it occurred, and any impact observed..."></textarea>
+        <div class="hint">Provide factual details of the event. Supporting records or reference IDs may be included if available.</div>
+      </div>
+
+      <div class="field">
+        <label for="supportingNotes">Additional Context or File Reference <span class="opt-tag">(Optional)</span></label>
+        <input id="supportingNotes" name="supportingNotes" type="text" placeholder="e.g., Attached error screenshot or invoice number" />
+      </div>
+
+      <div class="phi-notice">
+        <strong>Data Privacy Notice:</strong> Please avoid entering patient names, medical record numbers, or protected health information (PHI) unless explicitly authorized.
+      </div>
+
+      <div class="checkbox-row">
+        <input id="acknowledgeTruth" name="acknowledgeTruth" type="checkbox" required />
+        <label for="acknowledgeTruth" style="margin-bottom:0; font-weight:500;">
+          I confirm that the information provided in this submission is accurate to the best of my knowledge. <span class="req">*</span>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-submit">Submit Complaint</button>
+        <button type="reset" class="btn-reset">Clear Form</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

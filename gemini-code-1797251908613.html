@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notificación de incidente — Formulario (ES)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f6f7fb;
+      color: #1f2430;
+      margin: 0;
+      padding: 32px;
+    }
+    .card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #e2e6f0;
+      border-radius: 10px;
+      padding: 24px 28px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+    h1 {
+      font-size: 20px;
+      margin-top: 0;
+    }
+    .field {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    input, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px;
+      border: 1px solid #cbd2e1;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    button {
+      background: #4f46e5;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .hidden {
+      display: none;
+    }
+    .notice {
+      background: #eef2ff;
+      border-left: 4px solid #4f46e5;
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+    .opt {
+      color: #64748b;
+      font-weight: normal;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div id="step-intake">
+      <h1>Notificación de queja de producto (ES)</h1>
+      <p>Introduce los detalles iniciales. Puedes dejar campos vacíos para pasar al paso de seguimiento.</p>
+      <div class="field">
+        <label for="es-desc">Descripción del incidente</label>
+        <textarea id="es-desc" rows="3" placeholder="Ej.: Fuga en el conector durante el uso..."></textarea>
+      </div>
+      <div class="field">
+        <label for="es-model">Modelo / Número de catálogo <span class="opt">(opcional)</span></label>
+        <input id="es-model" type="text" placeholder="Déjalo vacío para probar datos faltantes" />
+      </div>
+      <button id="es-next-btn" type="button">Siguiente</button>
+    </div>
+
+    <div id="step-wait" class="hidden">
+      <h1>Revisando tu notificación</h1>
+      <div class="notice">
+        Estamos utilizando IA para revisar la información que proporcionaste y ver si se necesitan más detalles.
+      </div>
+    </div>
+
+    <div id="step-followup" class="hidden">
+      <h1>Se necesitan algunos datos más</h1>
+      <p id="es-followup-intro">
+        Revisamos tu notificación y necesitamos 1 dato más antes de poder evaluar la queja. Todo lo marcado como opcional puede dejarse en blanco. Las respuestas se añaden al mismo caso.
+      </p>
+      <div class="field">
+        <label for="es-serial">Número de lote o serie (obligatorio)</label>
+        <input id="es-serial" type="text" />
+      </div>
+      <div class="field">
+        <label for="es-outcome">Resultado en el paciente <span class="opt">(opcional)</span></label>
+        <input id="es-outcome" type="text" />
+      </div>
+      <button id="es-submit-btn" type="button">Enviar notificación</button>
+      <p id="es-done" class="hidden"><strong>Respuesta enviada.</strong></p>
+    </div>
+  </div>
+
+  <script>
+    const nextBtn = document.getElementById("es-next-btn");
+    const stepIntake = document.getElementById("step-intake");
+    const stepWait = document.getElementById("step-wait");
+    const stepFollowup = document.getElementById("step-followup");
+    const submitBtn = document.getElementById("es-submit-btn");
+    const doneMsg = document.getElementById("es-done");
+
+    nextBtn.addEventListener("click", () => {
+      stepIntake.classList.add("hidden");
+      stepWait.classList.remove("hidden");
+      setTimeout(() => {
+        stepWait.classList.add("hidden");
+        stepFollowup.classList.remove("hidden");
+      }, 1800);
+    });
+
+    submitBtn.addEventListener("click", () => {
+      doneMsg.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>

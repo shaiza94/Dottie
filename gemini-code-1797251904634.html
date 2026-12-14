@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Déclaration d'incident — Formulaire (FR)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f6f7fb;
+      color: #1f2430;
+      margin: 0;
+      padding: 32px;
+    }
+    .card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #e2e6f0;
+      border-radius: 10px;
+      padding: 24px 28px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+    h1 {
+      font-size: 20px;
+      margin-top: 0;
+    }
+    .field {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    input, textarea, select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px;
+      border: 1px solid #cbd2e1;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    button {
+      background: #4f46e5;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .hidden {
+      display: none;
+    }
+    .notice {
+      background: #eef2ff;
+      border-left: 4px solid #4f46e5;
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+    .opt {
+      color: #64748b;
+      font-weight: normal;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div id="step-intake">
+      <h1>Déclaration de réclamation produit (FR)</h1>
+      <p>Saisissez les informations initiales. Vous pouvez laisser certains champs vides pour déclencher l'étape de suivi.</p>
+      <div class="field">
+        <label for="fr-desc">Description de l'incident</label>
+        <textarea id="fr-desc" rows="3" placeholder="Ex. : Alarme intermittente lors d'une procédure..."></textarea>
+      </div>
+      <div class="field">
+        <label for="fr-model">Modèle / Référence de l'appareil <span class="opt">(optionnel)</span></label>
+        <input id="fr-model" type="text" placeholder="Laisser vide pour tester les détails manquants" />
+      </div>
+      <button id="fr-next-btn" type="button">Suivant</button>
+    </div>
+
+    <div id="step-wait" class="hidden">
+      <h1>Vérification de votre déclaration</h1>
+      <div class="notice">
+        Nous utilisons l'IA pour examiner les informations que vous avez fournies afin de déterminer si d'autres détails sont nécessaires.
+      </div>
+    </div>
+
+    <div id="step-followup" class="hidden">
+      <h1>Quelques informations supplémentaires sont nécessaires</h1>
+      <p id="fr-followup-intro">
+        Nous avons examiné votre déclaration et avons besoin de 1 information supplémentaire avant que la réclamation puisse être évaluée. Les champs marqués comme facultatifs peuvent rester vides. Les réponses sont ajoutées au même dossier.
+      </p>
+      <div class="field">
+        <label for="fr-serial">Numéro de lot ou de série (obligatoire)</label>
+        <input id="fr-serial" type="text" />
+      </div>
+      <div class="field">
+        <label for="fr-outcome">Issue pour le patient <span class="opt">(facultatif)</span></label>
+        <input id="fr-outcome" type="text" />
+      </div>
+      <button id="fr-submit-btn" type="button">Envoyer la déclaration</button>
+      <p id="fr-done" class="hidden"><strong>Réponse enregistrée.</strong></p>
+    </div>
+  </div>
+
+  <script>
+    const nextBtn = document.getElementById("fr-next-btn");
+    const stepIntake = document.getElementById("step-intake");
+    const stepWait = document.getElementById("step-wait");
+    const stepFollowup = document.getElementById("step-followup");
+    const submitBtn = document.getElementById("fr-submit-btn");
+    const doneMsg = document.getElementById("fr-done");
+
+    nextBtn.addEventListener("click", () => {
+      stepIntake.classList.add("hidden");
+      stepWait.classList.remove("hidden");
+      setTimeout(() => {
+        stepWait.classList.add("hidden");
+        stepFollowup.classList.remove("hidden");
+      }, 1800);
+    });
+
+    submitBtn.addEventListener("click", () => {
+      doneMsg.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>

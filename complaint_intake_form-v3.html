@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complaint Intake Form</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .subtitle {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label.field-label,
+    legend {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .req {
+      color: var(--accent);
+      margin-left: 2px;
+    }
+
+    .opt {
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 12px;
+      margin-left: 4px;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 0;
+      border: none;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .radio-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .radio-option input {
+      margin: 0;
+      accent-color: var(--accent);
+    }
+
+    .conditional-block {
+      display: none;
+      padding-left: 14px;
+      border-left: 2px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .conditional-block.active {
+      display: block;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      margin-top: 6px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #ffffff;
+      background: var(--accent);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button[type="submit"]:hover {
+      background: var(--accent-hover);
+    }
+
+    .status {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--muted);
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Complaint Intake Form</h1>
+    <p class="subtitle">Minimal intake form with required, optional, and conditional fields.</p>
+
+    <form id="complaint-form">
+      <div class="field">
+        <label class="field-label" for="description">Description <span class="req">*</span></label>
+        <textarea id="description" name="description" required></textarea>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="device_model">Device model <span class="opt">(optional)</span></label>
+        <input id="device_model" name="device_model" type="text" />
+      </div>
+
+      <fieldset>
+        <legend>Was there a device malfunction? <span class="req">*</span></legend>
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="malfunction" value="Yes" required />
+            <span>Yes</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="malfunction" value="No" />
+            <span>No</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div id="malfunction_details_group" class="conditional-block" data-condition="malfunction=Yes">
+        <div class="field">
+          <label class="field-label" for="malfunction_details">Malfunction details <span class="opt">(optional)</span></label>
+          <textarea id="malfunction_details" name="malfunction_details"></textarea>
+        </div>
+      </div>
+
+      <button type="submit">Submit</button>
+      <div id="form-status" class="status" role="status"></div>
+    </form>
+  </main>
+
+  <script>
+    const form = document.getElementById("complaint-form");
+    const malfunctionBlock = document.getElementById("malfunction_details_group");
+    const statusEl = document.getElementById("form-status");
+
+    function syncConditions() {
+      const selected = form.querySelector('input[name="malfunction"]:checked');
+      malfunctionBlock.classList.toggle("active", Boolean(selected && selected.value === "Yes"));
+    }
+
+    form.querySelectorAll('input[name="malfunction"]').forEach((radio) => {
+      radio.addEventListener("change", syncConditions);
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      statusEl.textContent = "Complaint draft captured locally for intake testing.";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QA 1121 Complaint Form</title>
+  <style>
+    body { margin: 0; padding: 32px 16px; background: #f5f7fa; color: #1f2430; font: 15px/1.4 system-ui, sans-serif; }
+    main { max-width: 620px; margin: 0 auto; padding: 28px; background: #fff; border: 1px solid #dde1e8; border-radius: 10px; }
+    h1 { margin: 0 0 4px; font-size: 22px; }
+    p { margin: 0 0 20px; color: #5b6270; }
+    label { display: block; margin: 14px 0 6px; font-weight: 600; }
+    input, select, textarea { box-sizing: border-box; width: 100%; padding: 9px 11px; border: 1px solid #cdd2db; border-radius: 6px; font: inherit; }
+    button { margin: 20px 8px 0 0; padding: 9px 18px; border: 0; border-radius: 6px; font: inherit; font-weight: 600; cursor: pointer; }
+    button[type="submit"] { background: #4f46e5; color: #fff; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>QA 1121 Complaint Form</h1>
+    <p>Sample form for QA testing only. Do not enter real personal or patient data.</p>
+
+    <form id="complaint-form">
+      <label for="fullName">Full Name *</label>
+      <input id="fullName" name="fullName" type="text" required>
+
+      <label for="email">Email Address *</label>
+      <input id="email" name="email" type="email" required>
+
+      <label for="productName">Product Name *</label>
+      <input id="productName" name="productName" type="text" required>
+
+      <label for="serialNumber">Serial Number</label>
+      <input id="serialNumber" name="serialNumber" type="text">
+
+      <label for="incidentDate">Incident Date *</label>
+      <input id="incidentDate" name="incidentDate" type="date" required>
+
+      <label for="category">Complaint Category *</label>
+      <select id="category" name="category" required>
+        <option value="">-- Select category --</option>
+        <option>Product Defect</option>
+        <option>Service Quality</option>
+        <option>Billing &amp; Charges</option>
+        <option>Other</option>
+      </select>
+
+      <label for="description">Complaint Description *</label>
+      <textarea id="description" name="description" rows="5" required></textarea>
+
+      <button type="submit">Submit</button>
+      <button type="reset">Clear</button>
+    </form>
+  </main>
+
+  <!-- Paste the Dottie snippet from the console below this line (before </body>) -->
+
+</body>
+</html>
